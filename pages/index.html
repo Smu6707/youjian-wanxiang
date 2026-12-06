@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游鉴万象 · 游戏类型科普展示网站</title>
+<meta name="description" content="用定义、核心特征和代表作品，把 RPG、肉鸽、即时战略、射击、解谜等七种游戏类型讲清楚。">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- ========== 页头导航（每页写死，当前页加 class="active"） ========== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">游鉴<span>万象</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">首页</a>
+      <a href="categories.html">分类总览</a>
+      <a href="news.html">资讯</a>
+      <a href="author.html">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== 首屏 ========== -->
+  <section class="hero">
+    <div class="wrap">
+      <svg class="badge" width="120" height="120" viewBox="0 0 140 140" role="img" aria-label="游鉴万象徽章">
+        <circle class="spin" cx="70" cy="70" r="56" fill="none" stroke="#FF5A36"
+                stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+        <circle cx="70" cy="70" r="34" fill="#141821"/>
+        <text x="70" y="80" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">游鉴</text>
+      </svg>
+
+      <h1>游鉴万象</h1>
+      <p class="lede">一个把游戏类型讲清楚的科普站</p>
+      <p>七种常见游戏类型，一句话定义、三条核心特征、三个代表作，看完就能分清。</p>
+
+      <div class="actions">
+        <a class="btn" href="categories.html">进入分类总览</a>
+        <a class="btn ghost" href="author.html">关于本项目</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 三种媒体：图像 / 音频 / 动画 ========== -->
+  <section class="wrap">
+    <h2>本站的三种媒体</h2>
+    <p class="lede">按课程要求，站点同时使用图像、音频与动画。</p>
+
+    <div class="media-grid">
+      <div class="media-item">
+        <h3>图像 · 类型封面</h3>
+        <p>每个游戏类型配一张主题封面，用于首页与分类总览的视觉识别。</p>
+        <div class="thumbs">
+          <img src="../assets/img/game-rpg.jpg" alt="角色扮演封面缩略图">
+          <img src="../assets/img/game-roguelike.jpg" alt="肉鸽封面缩略图">
+          <img src="../assets/img/game-fps.jpg" alt="射击封面缩略图">
+        </div>
+      </div>
+
+      <div class="media-item">
+        <h3>音频 · 站点背景音乐</h3>
+        <p>一段钢琴夜曲，点击下方播放键收听（浏览器禁止自动播放，需手动点击）。</p>
+        <audio controls preload="none" src="../assets/audio/bgm.mp3">
+          你的浏览器不支持 audio 元素。
+        </audio>
+      </div>
+
+      <div class="media-item">
+        <h3>动画 · 旋转徽章</h3>
+        <p>徽章外圈持续旋转、卡片依次淡入，全部用 CSS 实现，不需要视频文件。</p>
+        <svg class="spin" width="96" height="96" viewBox="0 0 140 140" role="img" aria-label="动画演示">
+          <circle cx="70" cy="70" r="56" fill="none" stroke="#2B5CF6" stroke-width="6"
+                  stroke-dasharray="14 12" stroke-linecap="round"/>
+          <circle cx="70" cy="70" r="22" fill="#FF5A36"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 七大类型速览 ========== -->
+  <section class="wrap">
+    <h2>七大游戏类型</h2>
+    <ul class="type-grid">
+      <li>
+        <a class="type-card" href="type-asymmetric.html">
+          <img src="../assets/img/game-asymmetric.jpg" alt="非对称对抗封面">
+          <div class="t-body">
+            <h3>非对称对抗</h3>
+            <p>双方人数、能力与目标不对等，一方追捕、一方协作逃离。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-sim.html">
+          <img src="../assets/img/game-sim.jpg" alt="模拟经营封面">
+          <div class="t-body">
+            <h3>模拟经营</h3>
+            <p>建造设施、调配资源，维持一个持续运转的系统。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-rts.html">
+          <img src="../assets/img/game-rts.jpg" alt="即时战略封面">
+          <div class="t-body">
+            <h3>即时战略</h3>
+            <p>实时采集资源、建造基地并指挥部队作战。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-rpg.html">
+          <img src="../assets/img/game-rpg.jpg" alt="角色扮演封面">
+          <div class="t-body">
+            <h3>角色扮演 RPG</h3>
+            <p>扮演角色推进剧情，通过战斗与选择提升能力。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-roguelike.html">
+          <img src="../assets/img/game-roguelike.jpg" alt="肉鸽封面">
+          <div class="t-body">
+            <h3>肉鸽 Roguelike</h3>
+            <p>关卡随机生成、死亡重置，依靠局内组合反复挑战。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-fps.html">
+          <img src="../assets/img/game-fps.jpg" alt="射击封面">
+          <div class="t-body">
+            <h3>第一/第三人称射击</h3>
+            <p>以第一或第三人称视角射击，强调瞄准与走位。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="type-card" href="type-puzzle.html">
+          <img src="../assets/img/game-puzzle.jpg" alt="解谜封面">
+          <div class="t-body">
+            <h3>解谜</h3>
+            <p>通过观察、推理与操作机关推进，通常没有战斗。</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ========== 最新资讯 ========== -->
+  <section class="wrap">
+    <h2>最新资讯</h2>
+    <ul class="news-list">
+      <li>
+        <time datetime="2026-12-01">2026-12-01</time>
+        <a href="news.html">为什么新手总把「肉鸽」和「Roguelike」混为一谈？</a>
+      </li>
+      <li>
+        <time datetime="2026-11-24">2026-11-24</time>
+        <a href="news.html">值得一试的五款独立解谜游戏</a>
+      </li>
+      <li>
+        <time datetime="2026-11-15">2026-11-15</time>
+        <a href="news.html">从《星露谷物语》看模拟经营的慢节奏设计</a>
+      </li>
+    </ul>
+    <p><a href="news.html">查看全部资讯 →</a></p>
+  </section>
+</main>
+
+<!-- ========== 页脚（三行） ========== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>游鉴万象 · 游戏类型科普展示网站</p>
+    <p>信息工程学院 人工智能 262 · 刘泓麟 / 黄乙腾 / 倪钦 · 指导教师：王卫华</p>
+    <p>© 2026 游鉴万象项目组 · 仅用于课程作业演示</p>
+  </div>
+</footer>
+
+</body>
+</html>

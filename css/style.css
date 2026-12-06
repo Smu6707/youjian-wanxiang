@@ -1,0 +1,193 @@
+/* ==========================================================================
+   游鉴万象 · 游戏类型科普展示网站 —— 全站样式
+   零 JS，纯 CSS。整体约定：
+   · 内容区最大宽度 1080px，4 列卡片
+   · 导航吸顶，当前页橙红高亮
+   · 三处动画：徽章旋转、卡片淡入、hover 上浮
+   · 不做手机端适配（按项目要求）
+   ========================================================================== */
+
+/* ---------- 1. 设计变量：改配色改这里 ---------- */
+:root {
+  --bg: #FAF8F3;          /* 页面底色：米白 */
+  --ink: #141821;         /* 正文与标题：墨黑 */
+  --muted: #5C6673;       /* 辅助文字：灰 */
+  --line: #E7E2D8;        /* 边框：暖灰 */
+  --brand: #FF5A36;       /* 主色：橙红（按钮、当前页、标题竖条） */
+  --link: #2B5CF6;        /* 链接：蓝 */
+  --card: #FFFFFF;        /* 卡片底色 */
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(20, 24, 33, .07);
+  --shadow-hover: 0 16px 34px rgba(20, 24, 33, .12);
+  --wrap: 1080px;
+  --font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- 2. 基础排版 ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 44px; line-height: 1.25; font-weight: 800; letter-spacing: .5px; margin: 0 0 12px; }
+h2 {
+  font-size: 22px; line-height: 1.4; font-weight: 700;
+  margin: 48px 0 12px; padding-left: 12px;
+  border-left: 5px solid var(--brand);
+}
+h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+p  { margin: 0 0 12px; }
+
+.lede { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+.wrap { width: var(--wrap); max-width: calc(100% - 48px); margin: 0 auto; }
+
+/* ---------- 3. 页头与导航（吸顶） ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 248, 243, .94);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+
+.logo { font-size: 20px; font-weight: 800; color: var(--ink); }
+.logo span { color: var(--brand); }
+
+.nav { display: flex; gap: 6px; }
+.nav a {
+  padding: 8px 14px; border-radius: 999px;
+  color: var(--muted); font-size: 15px;
+}
+.nav a:hover { background: #EFEADE; color: var(--ink); text-decoration: none; }
+.nav a.active { background: var(--brand); color: #fff; }
+
+/* ---------- 4. 首屏 ---------- */
+.hero { padding: 56px 0 8px; }
+.hero .badge { width: 120px; margin-bottom: 20px; }
+
+.actions { display: flex; gap: 12px; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 11px 22px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 15px; font-weight: 600;
+}
+.btn:hover { background: #2A3040; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: #fff; }
+
+/* ---------- 5. 卡片 ---------- */
+/* 通用卡片：类型页的「代表作品」，3 列 */
+.cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin: 20px 0 0; padding: 0; list-style: none;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+/* 类型卡：整张卡可点，4 列 */
+.type-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin: 20px 0 0; padding: 0; list-style: none;
+}
+.type-card {
+  display: block; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.type-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); text-decoration: none; }
+.type-card img { width: 100%; aspect-ratio: 8 / 3; object-fit: cover; }
+.type-card .t-body { padding: 14px 16px 18px; }
+.type-card h3 { margin: 0 0 4px; }
+.type-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- 6. 首页媒体展示区 ---------- */
+.media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+.media-item {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.media-item h3 { margin-bottom: 6px; }
+.media-item p { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.media-item audio { width: 100%; }
+
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.thumbs img { border-radius: 8px; aspect-ratio: 8 / 3; object-fit: cover; }
+
+/* ---------- 7. 资讯列表 ---------- */
+.news-list { list-style: none; margin: 20px 0; padding: 0; }
+.news-list li {
+  display: flex; gap: 16px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.news-list time { flex: none; color: var(--muted); font-size: 14px; }
+.news-list a { font-size: 16px; }
+
+/* ---------- 8. 内容页（类型页 / 关于页） ---------- */
+.crumb { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.cover { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); margin: 24px 0; }
+.en { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 1px; margin-left: 8px; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  margin: 20px 0; padding: 0; list-style: none;
+}
+.facts li {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--brand);
+  border-radius: 10px; padding: 16px 18px;
+}
+.facts h3 { margin: 0 0 4px; }
+.facts p { margin: 0; font-size: 15px; color: var(--muted); }
+
+.back { margin-top: 32px; }
+
+/* ---------- 9. 页脚 ---------- */
+.site-footer {
+  margin-top: 56px; padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 14px;
+}
+.site-footer p { margin: 0 0 4px; }
+
+/* ---------- 10. 动画 ---------- */
+/* 卡片入场：从下方 16px 淡入。用 backwards 填充，动画结束后不再占用 transform，hover 才有效 */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.type-grid > *,
+.cards > *,
+.media-grid > * {
+  animation: fadeUp .6s ease backwards;
+}
+.type-grid > *:nth-child(2),
+.cards > *:nth-child(2),
+.media-grid > *:nth-child(2) { animation-delay: .08s; }
+.type-grid > *:nth-child(3),
+.cards > *:nth-child(3),
+.media-grid > *:nth-child(3) { animation-delay: .16s; }
+.type-grid > *:nth-child(4) { animation-delay: .24s; }
+.type-grid > *:nth-child(5) { animation-delay: .32s; }
+.type-grid > *:nth-child(6) { animation-delay: .40s; }
+.type-grid > *:nth-child(7) { animation-delay: .48s; }
+
+/* 徽章旋转：用于首页 SVG 圆环，绕自身中心转，20 秒一圈 */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: spin 20s linear infinite;
+}
